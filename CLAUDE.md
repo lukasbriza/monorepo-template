@@ -72,9 +72,12 @@ pnpm format     # prettier write
   distributed **in-repo**: committed here and inherited by scaffolded projects.
 - Subagents (`.claude/agents/`): `reviewer` — read-only code review of a diff, tuned to this
   stack ("review my changes"); `test-writer` — writes vitest specs (Nest services/controllers
-  with `@nestjs/testing`, `@testing-library/react` components), test-files only.
+  with `@nestjs/testing`, `@testing-library/react` components), test-files only;
+  `design-build` — runs design phases 0-3 (direction, tokens, screens, slop gate) in an
+  isolated context, because a full generator run costs several hundred thousand tokens.
 - Commands (`.claude/commands/`): `/scaffold <type> [name]` wraps `turbo gen` (validates type,
-  prerequisites, runs non-interactively); `/review [target]` dispatches the `reviewer` subagent.
+  prerequisites, runs non-interactively); `/review [target]` dispatches the `reviewer` subagent;
+  `/design <scope> [reference URLs]` dispatches `design-build`.
 - `coding-conventions` (`.claude/skills/coding-conventions`) captures cross-cutting TypeScript
   conventions (SKILL.md, always-lean) plus per-framework detail loaded on demand
   (`references/{react,react-native,nextjs,nestjs}.md`). It fires when writing/reviewing code and
@@ -96,6 +99,14 @@ pnpm format     # prettier write
   (build-push or deploy-only), Infisical wiring and the ArgoCD `Application` hand-off for one
   app. Repo-independent: cluster values live in one "Cluster facts" table as defaults, which a
   project's `CLAUDE.md` overrides; templates in `references/templates.md` use placeholders.
+- `design-to-figma` (`.claude/skills/design-to-figma`) — visual direction, design tokens and
+  screens built as Figma-importable HTML, gated by a deterministic slop check. `design/` in git
+  is the source of truth; **Figma is a one-way render of it**. Figma MCP is deliberately not
+  wired (a Starter plan shares a 6-call monthly limit across read and write), so the hand-off is
+  two free plugins: Tokens Studio for variables, html2figma for layers. External generators are
+  pinned dependencies, never vendored — see `references/external-skills.md`.
+  `scripts/tokens-to-dtcg.mjs` projects `packages/tokens` into DTCG files, which keeps the
+  tokens package values-only.
 - Output style (`.claude/output-styles/quick-scan.md`, selected by `outputStyle` in the
   committed `.claude/settings.json`): short, scannable Czech-first replies with a fixed section
   order (answer → 🔴 needs you → 🟢 done → 🟠 open → 🔵 progress → 🟡 watch out → ⚪ detail).
