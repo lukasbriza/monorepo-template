@@ -57,8 +57,9 @@ Path alias `@/*` → `app/*` (`tsconfig.json` `paths` + Vite 8 native `resolve.t
 
 ## Types & commands
 
-- **Run `pnpm ts` (`react-router typegen` + `tsc`) before typecheck/lint** — React Router
-  generates route types (`+types/*`, `.react-router/types/`) that the code imports.
+- **`pnpm ts` and `pnpm lint` both run `react-router typegen` first** — React Router
+  generates route types (`+types/*`, `.react-router/types/`, gitignored) that the code imports.
+  Run `pnpm exec react-router typegen` yourself before a bare `tsc` or `eslint`.
 - `pnpm dev` (Vite) · `pnpm build` · `pnpm start` (`react-router-serve`).
 - API schema/types are owned by `@lukasbriza/api` (regenerate there); this app has no local schema.
 - SSR is on (`react-router.config.ts` → `ssr: true`); set `ssr: false` there for a SPA build.

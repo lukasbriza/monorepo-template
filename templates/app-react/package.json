@@ -8,7 +8,7 @@
     "build": "react-router build",
     "start": "react-router-serve ./build/server/index.js",
     "ts": "react-router typegen && tsc",
-    "lint": "eslint --cache .",
+    "lint": "react-router typegen && eslint --cache .",
     "lint:fix": "pnpm run lint --fix"
   },
   "dependencies": {
