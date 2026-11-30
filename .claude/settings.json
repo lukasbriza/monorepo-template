@@ -1,6 +1,8 @@
 {
   "includeCoAuthoredBy": false,
   "outputStyle": "Quick Scan",
+  "disableClaudeAiConnectors": true,
+  "enableAllProjectMcpServers": true,
   "hooks": {
     "PreToolUse": [
       {
