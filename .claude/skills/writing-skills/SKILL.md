@@ -33,6 +33,8 @@ Skill = `SKILL.md` in `.claude/skills/<skill-name>/SKILL.md`, teaches agent one 
 
 Command needing >~40 lines of knowledge = skill with thin command in front. Task burning lots of context before answer = subagent. `/design` → `design-build` → `design-to-figma` trio = canonical example of all three.
 
+Routing lives in one place: the `## Routing` block of root `CLAUDE.md` plus `model:` in each agent's frontmatter. A skill states routing only when it differs from that default.
+
 ---
 
 ## Core Pattern: RED-GREEN-REFACTOR
