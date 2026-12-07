@@ -35,27 +35,49 @@ Expo/React Native work stays on the host (it needs USB devices/emulators and Met
 Everything is generated from `templates/` into `apps/` or `packages/` (never hand-copied):
 
 ```
-pnpm turbo gen app-next            # Next.js (App Router, SSR)   -> apps/<name>
-pnpm turbo gen app-react           # React Router (framework, SSR) -> apps/<name>
+pnpm turbo gen app-next            # Next.js (App Router, SSR)   -> apps/<name>   (+ styling)
+pnpm turbo gen app-react           # React Router (framework, SSR) -> apps/<name> (+ styling)
 pnpm turbo gen app-mobile          # Expo (Expo Router, RN)      -> apps/<name>
 pnpm turbo gen app-nest            # NestJS (+ optional Prisma 7) -> apps/<name>
 pnpm turbo gen app-storybook       # Storybook host              -> apps/storybook
 pnpm turbo gen package-tokens      # framework-free design tokens -> packages/tokens
 pnpm turbo gen package-api         # shared $api (openapi-fetch) -> packages/api
-pnpm turbo gen package-theme       # MUI theme (needs tokens)    -> packages/theme
-pnpm turbo gen package-styles      # styled helpers (needs theme)
+pnpm turbo gen package-theme       # theme (needs tokens; + styling) -> packages/<name>
+pnpm turbo gen package-styles      # styles (needs theme)
 pnpm turbo gen package-components  # component library (needs theme + styles)
 ```
 
 Pass answers with `--args` instead of typing into the interactive prompt — it's scriptable and
 avoids turbo's interactive stdin dropping keystrokes on Windows. Order = the generator's prompts
-(`<name> <install>` for apps, `<install>` for fixed-folder packages; booleans are `true`/`false`):
+(`<name> <install> <styling>` for `app-next` / `app-react`, `<name> <install>` for the other apps, `<name> … <install>` for packages, `<theme> <install>` for Storybook; booleans are `true`/`false`):
 
 ```bash
-pnpm turbo gen app-next --args my-web true
-pnpm turbo gen app-nest --args my-api true true   # name, +Prisma, install
-pnpm turbo gen package-api --args true
+pnpm turbo gen app-next --args my-web true css-modules   # name, install, styling
+pnpm turbo gen app-nest --args my-api true true          # name, +Prisma, install
+pnpm turbo gen package-api --args my-api true
 ```
+
+### Styling: `emotion` or `css-modules`
+
+The web chain (theme → styles → components) and the web apps come in two flavours. You pick one with the `styling`
+prompt (the last one) of `package-theme`, `app-next` and `app-react`; `package-styles`, `package-components` and
+`app-storybook` follow the theme they are wired to, and the generators refuse to link packages of different variants.
+
+|                   | `emotion` (default)                             | `css-modules`                                         |
+| ----------------- | ----------------------------------------------- | ----------------------------------------------------- |
+| Styling           | MUI + Emotion (CSS-in-JS)                       | CSS Modules + CSS custom properties from the tokens   |
+| Components        | MUI                                             | Base UI (headless) + own CSS                          |
+| Server components | no — Emotion needs a registry / ejected entries | yes — no CSS-in-JS runtime                            |
+| Packages          | `theme`, `styles`, `components`                 | `theme-css`, `styles-css`, `components-css` templates |
+
+```bash
+pnpm turbo gen package-theme --args my-theme @lukasbriza/my-tokens true css-modules
+pnpm turbo gen package-styles --args my-styles @lukasbriza/my-theme true
+pnpm turbo gen package-components --args my-components @lukasbriza/my-theme @lukasbriza/my-styles true
+pnpm turbo gen app-storybook --args @lukasbriza/my-theme true
+```
+
+Apps use an overlay from `templates/variants/<template>/<variant>/` over the shared template.
 
 Or `/scaffold <type> [name]` from Claude Code (wraps `turbo gen` with `--args`, validates prerequisites).
 **Dependency order:** `tokens → theme → styles → components`.
@@ -66,7 +88,7 @@ Or `/scaffold <type> [name]` from Claude Code (wraps `turbo gen` with `--args`, 
 | ------------------- | ------------------------------------------------------------------------------------------ |
 | `apps/`             | your applications (scaffolded)                                                             |
 | `packages/`         | always-on config packages: `eslint-config`, `prettier-config`, `ts-config`                 |
-| `templates/`        | canonical sources the generators copy (also workspaces, for full type-awareness)           |
+| `templates/`        | canonical sources the generators copy (also workspaces; `variants/` = app overlays)        |
 | `turbo/generators/` | the plop generators (`config.ts`)                                                          |
 | `docker/`           | `dev/` (Linux dev environment, run via `pnpm docker:*`) + per-runtime **ship** Dockerfiles |
 | `.claude/`          | in-repo AI workflow — skills, agents, commands, hooks                                      |
@@ -77,7 +99,8 @@ Or `/scaffold <type> [name]` from Claude Code (wraps `turbo gen` with `--args`, 
   theme and the mobile `@emotion/native` theme.
 - **`@lukasbriza/api`** — typed `openapi-fetch` + TanStack Query `$api`, multi-schema via
   `createApiClient`. Apps bind it once in a small `lib/api.ts` (env baseUrl stays per-app).
-- **`@lukasbriza/theme` / `styles` / `components`** — the MUI theme system for web apps.
+- **`@lukasbriza/theme` / `styles` / `components`** — the MUI theme system for web apps. The `css-modules` flavour
+  (`theme-css` / `styles-css` / `components-css`, Base UI) ships the same tokens as CSS custom properties for server components.
 
 Web apps (`app-next`, `app-react`) ship SSR data via TanStack Query hydration; the mobile app fetches
 on mount. State: TanStack Query (server) + Zustand (client UI) + `searchParams`/forms — see the

@@ -37,7 +37,7 @@ out/
 build
 dist
 
-# graphify knowledge graph (generated; rebuild with /graphify)
+# graphify knowledge graph (generated; rebuild with `graphify update .`)
 graphify-out/
 
 # plan-project output — plans stay local; GitHub issues are the tracked source of truth
