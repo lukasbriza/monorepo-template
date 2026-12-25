@@ -6,7 +6,7 @@ one variant.
 
 ## Stack
 
-- React 18 + MUI (base/material/system), `clsx`, `react-hook-form`. Built as a library (`dist/`).
+- React + MUI (material/system), `clsx`, `react-hook-form`. Built as a library (`dist/`).
 - Depends on `@lukasbriza/theme` and `@lukasbriza/styles` (`workspace:*`) — both must exist first.
 - Storybook stories live in `stories/` (picked up by the storybook app).
 

@@ -5,7 +5,7 @@ covers only what is specific to a Next.js app.
 
 ## Stack
 
-- Next.js 16, **App Router** (Turbopack default), React 19, TypeScript.
+- Next.js, **App Router** (Turbopack default), React, TypeScript.
 - i18n: `next-international` (`src/i18n`), locale segment `src/app/[locale]`.
 - Styling: MUI + `@emotion` with an SSR registry (`src/layout/registry`).
 - Forms: `react-hook-form` + `yup` (`@hookform/resolvers`).
@@ -41,18 +41,18 @@ Rules:
   (`page`/`error`/`not-found`) directly, not through the barrel.
 - Route groups like `(web)` group routes and their boundary UI without affecting the URL.
 - **Route segment config** (`dynamic`, `revalidate`, `fetchCache`, `runtime`, …) is the one thing
-  that must be a **literal export in the route file** — Next 16 / Turbopack can't parse it through
+  that must be a **literal export in the route file** — Next / Turbopack can't parse it through
   a re-export. Everything else (`default`, `generateMetadata`, `generateStaticParams`) re-exports.
 - The `error` route file must carry `'use client'` (it is a client error boundary) even though it
   only re-exports — Next requires the route file itself to be a Client Component.
 - Path alias `@/*` → `src/*` (see `tsconfig.json`).
-- **Async request APIs (Next 15+/16):** `params`, `searchParams`, `cookies()`, `headers()` are
+- **Async request APIs (since Next 15):** `params`, `searchParams`, `cookies()`, `headers()` are
   Promises — always `await` them. The shared `WebPageProps`/`AsyncWebLayout` types encode this.
 
 ## i18n
 
 - Locales and default in `src/i18n/config.ts` (`cs`, `en`; default `en`,
-  `prefixDefault: true`). Locale routing runs in `src/proxy.ts` (Next 16's `proxy` convention,
+  `prefixDefault: true`). Locale routing runs in `src/proxy.ts` (the `proxy` convention since Next 16,
   formerly `middleware`; nodejs runtime, no edge).
 - Add a locale: extend `Locale` + `i18nConfig.locales` and add `src/i18n/locales/<x>.ts`.
 - Translation dictionaries are typed from the locale files — keep keys in sync.

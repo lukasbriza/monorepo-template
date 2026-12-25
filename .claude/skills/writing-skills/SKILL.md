@@ -5,8 +5,7 @@ description: Use when creating a new skill in .claude/skills/, updating an exist
 
 ## Overview
 
-Writing skills = TDD applied to process docs. Iron law:
-**NO SKILL WITHOUT A FAILING TEST FIRST.** Before writing skill, show agent behaves wrong without it. Then write minimal skill that fixes failure.
+Writing skills = TDD applied to process docs. Start from an observed failure: run the task without the skill, note what goes wrong, then write the smallest skill that fixes it. A skill with no observed failure only costs tokens.
 
 Skill = `SKILL.md` in `.claude/skills/<skill-name>/SKILL.md`, teaches agent one area of this **pnpm + Turborepo TypeScript monorepo**. Skills live in-repo, inherited by every project scaffolded from template. Must not depend on anything existing only in one project.
 

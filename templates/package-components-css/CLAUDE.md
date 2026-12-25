@@ -5,7 +5,7 @@ of the components package: no MUI, no Emotion. The `emotion` variant is `templat
 
 ## Stack
 
-- React 19, **Base UI** (`@base-ui/react`, headless: logic and accessibility, no styles), `clsx`. Built as a library
+- React, **Base UI** (`@base-ui/react`, headless: logic and accessibility, no styles), `clsx`. Built as a library
   (`tsc --build` → `dist/`), then `scripts/copy-css.mjs` copies the `*.css` next to the compiled sources.
 - Depends on `@lukasbriza/theme-css` (custom properties) and `@lukasbriza/styles-css` (shared modules), both
   `workspace:*` — both must exist first, and both must be the CSS variant.

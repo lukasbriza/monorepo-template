@@ -4,7 +4,7 @@ Storybook host for the monorepo's packages. Inherits root `CLAUDE.md`.
 
 ## Stack
 
-- Storybook 10 + React + Vite (`@storybook/react-vite`). Config in `config/` (`--config-dir config`).
+- Storybook + React + Vite (`@storybook/react-vite`). Config in `config/` (`--config-dir config`).
 - Built static (`storybook build`) → `storybook-static`, served via `serve`.
 
 ## How stories are collected

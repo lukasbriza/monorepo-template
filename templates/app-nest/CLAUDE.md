@@ -5,7 +5,7 @@ covers only what is specific to a NestJS app.
 
 ## Stack
 
-- NestJS 11 (Express 5 platform), TypeScript (CommonJS output via `nest build` → `build/`).
+- NestJS (Express platform), TypeScript (CommonJS output via `nest build` → `build/`).
 - Swagger at `/api/swagger` (`@nestjs/swagger`), config via `@nestjs/config` + dotenv.
 - Validation: `class-validator`. Tests: **vitest** (`vitest.config.mjs`).
 
@@ -21,16 +21,16 @@ covers only what is specific to a NestJS app.
 - DTOs validated with `class-validator`; enable a global `ValidationPipe` when adding input.
 - Run: `pnpm dev` (watch), `pnpm build`, `pnpm test`, `pnpm lint`.
 
-## Prisma 7 (optional)
+## Prisma (optional)
 
 - Scaffold with `turbo gen app-nest` and answer "yes" to Prisma. That adds:
   - `prisma`, `@prisma/client`, `@prisma/adapter-pg` (deps)
-  - `prisma/schema.prisma` (v7: datasource has **no** `url`)
+  - `prisma/schema.prisma` (since Prisma 7 the datasource has **no** `url`)
   - `prisma.config.ts` (connection URL for Migrate, from `DATABASE_URL`)
   - `src/modules/prisma/{prisma.module,prisma.service}.ts` (global module; service wires
     the `pg` driver adapter into `PrismaClient`)
   - `postinstall: prisma generate` → client generated to `src/modules/prisma/generated`
-- v7 specifics: the schema no longer carries the connection URL. Migrate reads it from
+- Since Prisma 7 the schema no longer carries the connection URL. Migrate reads it from
   `prisma.config.ts`; the runtime client gets it via the **driver adapter**
   (`new PrismaPg({ connectionString: process.env.DATABASE_URL })`), not the schema.
 - Set `DATABASE_URL` in `.env` (see `.env.example`). After schema changes:

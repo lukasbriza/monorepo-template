@@ -7,8 +7,8 @@ images) in the `native-performance` skill.
 
 ## Stack
 
-- **Expo SDK 56** (managed) + **Expo Router** (file-based routing), React Native 0.85,
-  React 19, TypeScript.
+- **Expo** (managed) + **Expo Router** (file-based routing), React Native,
+  React, TypeScript.
 - Data/state: **TanStack Query** (`lib/query`) + **Zustand** (`stores`) — same libraries
   as the web templates, so business logic ports across.
 - API: shared **`@lukasbriza/api`** (`$api`), bound to the env baseUrl once in `lib/api.ts`.
@@ -64,20 +64,9 @@ Path alias `@/*` → repo-relative `./*` (`tsconfig.json` `paths`). Native confi
 
 ## Setup, types & commands
 
-- **After scaffolding, add the router runtime deps** (native peers of `expo-router`, kept out
-  of `package.json` so their versions track the SDK, not hand-pins). The root `.npmrc`-level
-  `pnpm.peerDependencyRules.ignoreMissing` lets the first `pnpm install` pass before this runs:
-
-  ```
-  expo install expo-linking expo-constants expo-status-bar expo-system-ui \
-    react-native-safe-area-context react-native-screens \
-    react-native-reanimated react-native-worklets react-native-gesture-handler react-native-web
-  ```
-
-  (`react-native-worklets` is a required runtime peer of Reanimated 4 — it split the
-  worklets engine into its own package.)
-
-- Then **`expo install --fix`** pins every Expo-managed dependency (expo, expo-router,
+- The native peers of `expo-router` are in `package.json`, at versions for this SDK.
+  `react-native-worklets` is a required runtime peer since Reanimated 4.
+- **`expo install --fix`** pins every Expo-managed dependency (expo, expo-router,
   react-native, …) to the exact versions the installed SDK expects. Do **not** hand-bump those.
 - **Exception — `react` and `typescript` are owned by the monorepo, not Expo.** `expo install
   --fix` will try to pull `react` down to the SDK's exact patch and push `typescript` up; keep

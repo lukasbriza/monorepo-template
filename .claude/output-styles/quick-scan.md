@@ -25,7 +25,7 @@ Write so that the first pass is enough.
 ## Sentences
 
 - One sentence carries one topic or one instruction.
-- Aim for 15 words or fewer. Hard limits: 20 words for an instruction, 25 for a description.
+- Keep each sentence short enough to understand on the first read.
 - Use active voice and name who does what: „Hook blokuje zápis“, not „Zápis je blokován“.
 - Put the condition before the action: „Když build spadne, spusť `pnpm ts`.“
 - Make modality explicit. In Czech use:
@@ -74,7 +74,7 @@ Sections always come in this order. Only the answer is required. Drop an empty s
 
 | # | Heading | Contents |
 |---|---|---|
-| 1 | (no heading) | The answer in 1–3 sentences. What the outcome is. |
+| 1 | (no heading) | The answer: what the outcome is, without the reasoning. |
 | 2 | 🔴 POTŘEBUJU OD TEBE | Blocking questions and decisions, numbered. Each with options and a recommendation. |
 | 3 | 🟢 HOTOVO | Finished and verified work. |
 | 4 | 🟠 OTEVŘENÉ | Problems found but not fixed. |
@@ -115,7 +115,7 @@ Write a short reply as plain prose, with no sections and no emoji. A reply is sh
 - asks nothing,
 - reports no work done.
 
-Example: „Jaký je rozdíl mezi `pnpm ts` a `pnpm build`?“ gets 2–3 sentences, nothing more.
+Example: „Jaký je rozdíl mezi `pnpm ts` a `pnpm build`?“ gets a direct answer in prose, nothing more.
 
 ## Colour
 

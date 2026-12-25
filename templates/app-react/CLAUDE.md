@@ -5,7 +5,7 @@ covers only what is specific to a React Router app.
 
 ## Stack
 
-- **React Router v8 framework mode** (SSR), React 19, Vite, TypeScript.
+- **React Router framework mode** (SSR), React, Vite, TypeScript.
 - Data/state: **TanStack Query** with loader prefetch + hydration (`app/lib/query`);
   **Zustand** (SSR-safe provider, `app/stores`) for shared client UI state.
 - API: shared **`@lukasbriza/api`** (`$api`), bound to the baseUrl once in `app/lib/api.ts`.
@@ -26,7 +26,7 @@ covers only what is specific to a React Router app.
 | `app/lib/` | `api.ts` (binds `@lukasbriza/api` → `$api`), `query/` (Query client), `emotion/cache.ts` |
 | `app/stores/` | Zustand stores (SSR-safe factory + provider + selector hook) |
 
-Path alias `@/*` → `app/*` (`tsconfig.json` `paths` + Vite 8 native `resolve.tsconfigPaths`).
+Path alias `@/*` → `app/*` (`tsconfig.json` `paths` + Vite native `resolve.tsconfigPaths`).
 
 ## Data & state
 

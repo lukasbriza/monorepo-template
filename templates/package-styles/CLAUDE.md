@@ -5,7 +5,7 @@ The `css-modules` variant is `templates/package-styles-css`; a chain uses one va
 
 ## Stack
 
-- MUI system/styled-engine + emotion, React 18. Built as a library (`dist/`).
+- MUI system/styled-engine + emotion, React. Built as a library (`dist/`).
 - Depends on `@lukasbriza/theme` (`workspace:*`) — theme must exist first.
 
 ## Surface (`src/index.ts`)

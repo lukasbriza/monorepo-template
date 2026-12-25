@@ -19,8 +19,10 @@ looks wrong, report it and stop rather than papering over it with the test.
 | Workspace | Runner | Ships with | Notes |
 |---|---|---|---|
 | `apps/*` NestJS | `vitest` (`vitest.config.mjs`) | `@nestjs/testing`, `supertest`, `vitest run`/`:cov`/`:watch` | **complete** — use it |
-| `packages/components` | `@testing-library/react` + `dom` | no vitest runner / jsdom / `test` script yet | **incomplete** — see §4 |
-| `apps/*` Next | — | none | **no harness** — see §4 |
+| components package, `css-modules` variant | `vitest` (`vitest.config.mjs`) | `jsdom`, `@testing-library/*`, `vitest run` | **complete** — use it |
+| theme and styles packages, `css-modules` variant | `vitest` | `vitest run`, specs in `test/` | **complete** — use it |
+| components package, `emotion` variant | — | `vitest`, `@testing-library/react` + `dom`; no `jsdom`, config or `test` script | **incomplete** — see §4 |
+| `apps/*` Next, React Router, Expo | — | none | **no harness** — see §4 |
 
 - Follow repo conventions: arrow-function consts, `type` over `interface`, named exports,
   `import type`. Don't re-establish what eslint enforces.
@@ -77,9 +79,9 @@ workspace already does.
 Do **not** silently add a test runner, jsdom, or new devDependencies to make things run —
 that's a project decision with new deps to flag.
 
-- `packages/components` (testing-library present, no vitest/jsdom/`test` script) or any Next
+- `emotion` components package (no `jsdom`, config or `test` script) or a Next, React Router or Expo
   app (nothing): **write the spec you would add**, then stop and report exactly what's needed to
-  run it (e.g. "add `vitest` + `jsdom` + a `test` script + `vitest.config.mjs` with
+  run it (e.g. "add `jsdom` + a `test` script + `vitest.config.mjs` with
   `environment: 'jsdom'`") and ask before installing anything.
 
 ## 5. Quality bar

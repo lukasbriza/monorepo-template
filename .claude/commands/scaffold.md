@@ -64,7 +64,7 @@ The dependency prompts are always present, so the positions above are stable. Wi
 
 - Dependency order is `package-tokens → package-theme → package-styles → package-components`; the generators
   also guard this, but check first and give a clear message rather than triggering the guard.
-- `app-storybook` has a fixed folder and ignores `name`. Every **package** generator now takes a
+- `app-storybook` has a fixed folder and ignores `name`. Every **package** generator takes a
   name: `templates/*` are workspaces, so a copy keeping its canonical name would collide with its
   own template and consumers would link to the template. The default is `<repo>-<role>`, and a
   name any workspace already uses is refused.

@@ -6,7 +6,7 @@ same `@lukasbriza/tokens`. A chain (theme → styles → components) uses one va
 
 ## Stack
 
-- MUI v9 (`@mui/material`, `@mui/system`, `@mui/types`), React 18.
+- MUI (`@mui/material`, `@mui/system`, `@mui/types`), React.
 - Built as a library (`tsc --build tsconfig.build.json` → `dist/`), consumed by apps via `workspace:*`.
 - Depends on **`@lukasbriza/tokens`** (`workspace:*`) — the framework-free brand palette. Tokens
   must exist first (generator order).
@@ -30,4 +30,4 @@ same `@lukasbriza/tokens`. A chain (theme → styles → components) uses one va
 
 ## Don't touch
 
-- Generated: `dist/`. Edit conventions here; this package ships from `templates/package-theme`.
+- Generated: `dist/`. Edit conventions in `templates/package-theme`.
