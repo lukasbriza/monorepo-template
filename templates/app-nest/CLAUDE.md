@@ -41,4 +41,6 @@ covers only what is specific to a NestJS app.
 ## Don't touch
 
 - Generated: `build/`, `src/modules/prisma/generated`, `*.generated.*`.
-- This app ships from `templates/app-nest`; edit conventions there so they propagate.
+- This app ships from `templates/app-nest`; edit conventions there. `turbo gen` gives them to
+  new apps. `sync-template` updates `templates/` only, so compare an existing app with its
+  template and carry the change over by hand.

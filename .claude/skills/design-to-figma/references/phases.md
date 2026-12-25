@@ -45,14 +45,16 @@ Authoring rules not stylistic preference: decide whether Figma import gives Auto
 Brand check and inspector both want URL, so screens must be served.
 
 ```bash
-python3 -m http.server 4321 -d <ui>/design/screens >/dev/null 2>&1 &
+<python> -m http.server 4321 -d <ui>/design/screens >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 
 pnpm dlx designlang verify-ui localhost:4321/<name>.html --brand design/DESIGN.md
 ```
 
-Use `python3 -m http.server`, not `pnpm dlx serve`. Two tested reasons: `serve` answers `301` on `/<name>.html` and redirects to extensionless path, and `kill $SERVER` kills only `pnpm dlx` wrapper, so real server keeps port and next run reads stale page. If must use `serve`, start with `setsid`, tear down with `kill -- -$SERVER`, drop `.html` from URL.
+Replace `<python>` with the command preflight printed on its Python line (`python3`, `python` or `py`).
+
+Use Python's `http.server`, not `pnpm dlx serve`. Two tested reasons: `serve` answers `301` on `/<name>.html` and redirects to extensionless path, and `kill $SERVER` kills only `pnpm dlx` wrapper, so real server keeps port and next run reads stale page. If must use `serve`, start with `setsid`, tear down with `kill -- -$SERVER`, drop `.html` from URL.
 
 Screenshots own, no dependency — Chrome's `--screenshot` flag does it:
 

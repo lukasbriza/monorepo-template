@@ -18,8 +18,7 @@ OWNED=(
   ".editorconfig"
   ".npmrc"
   ".nvmrc"
-  ".eslintrc.cjs"
-  ".eslintignore"
+  "eslint.config.mjs"
   ".prettierignore"
   "turbo.json"
   "tsconfig.json"
@@ -85,12 +84,14 @@ set -e
 
 mkdir -p "$(dirname "$REF_FILE")"
 echo "$NEW_REF" >"$REF_FILE"
-git add -A
+# Only the ref: `git apply --3way` stages what it merged. Adding everything would mark conflicted files as resolved.
+git add "$REF_FILE"
 
 if [[ $STATUS -eq 0 ]]; then
   echo "Template delta applied cleanly on branch '$BRANCH'."
 else
-  echo "Applied with conflicts — resolve the markers, then 'git add' the files."
+  echo "Applied with conflicts — resolve the markers, then 'git add' the files:"
+  git diff --name-only --diff-filter=U | sed 's/^/  /'
 fi
 if [[ ${#SKIPPED[@]} -gt 0 ]]; then
   echo "NOT applied, changed both here and in the template — decide by hand (see 'git diff $LAST_REF $NEW_REF -- <path>' in the template):"

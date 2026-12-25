@@ -5,18 +5,18 @@ description: Use when creating a new skill in .claude/skills/, updating an exist
 
 ## Overview
 
-Writing skills = TDD applied to process docs. Start from an observed failure: run the task without the skill, note what goes wrong, then write the smallest skill that fixes it. A skill with no observed failure only costs tokens.
+Writing skills is TDD applied to process docs. Start from an observed failure: run the task without the skill, note what goes wrong, then write the smallest skill that fixes it. A skill with no observed failure only costs tokens.
 
-Skill = `SKILL.md` in `.claude/skills/<skill-name>/SKILL.md`, teaches agent one area of this **pnpm + Turborepo TypeScript monorepo**. Skills live in-repo, inherited by every project scaffolded from template. Must not depend on anything existing only in one project.
+A skill is a `SKILL.md` in `.claude/skills/<skill-name>/SKILL.md` that teaches the agent one area of this **pnpm + Turborepo TypeScript monorepo**. Skills live in-repo, and every project scaffolded from the template inherits them. A skill must not depend on anything that exists in only one project.
 
 ---
 
 ## When to Use
 
-- New skill for undocumented area
-- Update skill no longer matching code
-- Review skill effectiveness or gaps
-- Decide skill vs subagent vs slash command
+- Writing a new skill for an undocumented area
+- Updating a skill that no longer matches the code
+- Reviewing a skill's effectiveness or gaps
+- Deciding between a skill, a subagent and a slash command
 
 ---
 
@@ -30,9 +30,9 @@ Skill = `SKILL.md` in `.claude/skills/<skill-name>/SKILL.md`, teaches agent one 
 | Deterministic lifecycle automation | hook | `.claude/hooks/` + `settings.json` |
 | Always-on project context | `CLAUDE.md` | repo root or workspace root |
 
-Command needing >~40 lines of knowledge = skill with thin command in front. Task burning lots of context before answer = subagent. `/design` → `design-build` → `design-to-figma` trio = canonical example of all three.
+A command that needs more than ~40 lines of knowledge is a skill with a thin command in front. A task that burns a lot of context before it has an answer is a subagent. The `/design` → `design-build` → `design-to-figma` trio is the canonical example of all three.
 
-Routing lives in one place: the `## Routing` block of root `CLAUDE.md` plus `model:` in each agent's frontmatter. A skill states routing only when it differs from that default.
+Routing lives in one place: the `### Routing` block of root `CLAUDE.md` plus `model:` in each agent's frontmatter. A skill states routing only when it differs from that default.
 
 ---
 
@@ -40,34 +40,34 @@ Routing lives in one place: the `## Routing` block of root `CLAUDE.md` plus `mod
 
 ### RED — Establish Baseline Failure
 
-1. Pick task agent handles poorly without guidance
-2. Run task WITHOUT skill
-3. Document exact failures: wrong patterns, missed conventions, broken rules
-4. Note rationalizations agent uses to justify shortcuts
+1. Pick a task that the agent handles poorly without guidance
+2. Run the task WITHOUT the skill
+3. Document the exact failures: wrong patterns, missed conventions, broken rules
+4. Note the rationalizations the agent uses to justify shortcuts
 
 Real baseline failures in this monorepo:
 
-- Copies eslint/prettier/tsconfig content into app instead of extending shared package
-- Deep-imports `@lukasbriza/theme/src/...` instead of package root
-- Hand-patches scaffolded app for something belonging in `templates/`
+- Copies eslint/prettier/tsconfig content into an app instead of extending the shared package
+- Deep-imports `@lukasbriza/theme/src/...` instead of the package root
+- Hand-patches a scaffolded app for something that belongs in `templates/`
 - Derives state with `useEffect` instead of computing it
-- Writes `function foo() {}` instead of arrow-function const
-- Edits generated output (`dist/`, prisma `generated/`, openapi `api.d.ts`)
-- Puts logic in Nest controller instead of service
+- Writes `function foo() {}` instead of an arrow-function const
+- Edits generated output (`dist/`, prisma `generated/`, openapi `src/schema.ts`)
+- Puts logic in a Nest controller instead of a service
 
 ### GREEN — Write Minimal Skill
 
-1. Write smallest skill addressing documented failures
-2. Re-run same task WITH skill
-3. Verify agent follows correct pattern
-4. Failures persist → expand skill. Never deploy broken skill
+1. Write the smallest skill that addresses the documented failures
+2. Re-run the same task WITH the skill
+3. Verify that the agent follows the correct pattern
+4. If failures persist, expand the skill. Never deploy a broken skill
 
 ### REFACTOR — Close Loopholes
 
 1. Test under pressure: complex tasks, time constraints, multiple concerns
-2. Watch for new rationalizations/workarounds
-3. Add explicit counter per workaround
-4. Re-test until reliable
+2. Watch for new rationalizations and workarounds
+3. Add an explicit counter for each workaround
+4. Re-test until the skill is reliable
 
 ---
 
@@ -92,7 +92,7 @@ Tables, code blocks, checklists — the main content.
 What the agent gets wrong without this skill.
 ```
 
-Supporting files, loaded only when skill points at them:
+Supporting files load only when the skill points at them:
 
 | Subfolder | Use | Example |
 |---|---|---|
@@ -109,7 +109,7 @@ Supporting files, loaded only when skill points at them:
 
 ### The Description Is Critical
 
-`description` decides when agent loads skill. Vague description → never activated, or activated wrong times.
+The `description` decides when the agent loads the skill. A vague description means the skill never activates, or activates at the wrong times.
 
 **Good:** `Use when writing, editing, or reviewing any code in this monorepo — TypeScript,
 React/MUI, Next.js, React Native (Expo), or NestJS: components, hooks, routes, modules, types,
@@ -119,10 +119,10 @@ state, or naming.`
 
 Rules:
 
-- Start "Use when..."
+- Start with "Use when..."
 - List concrete triggers: file globs, framework names, workflow steps, command names
-- Say what skill **not** for when neighbouring skill owns that ground
-- Never summarize workflow — only activation conditions
+- Say what the skill is **not** for when a neighbouring skill owns that ground
+- Never summarize the workflow; state only the activation conditions
 
 ---
 
@@ -130,22 +130,22 @@ Rules:
 
 ### What to Include
 
-- **File paths + directory structure**, as globs holding in any scaffolded project
+- **File paths and directory structure**, as globs that hold in any scaffolded project
 - **Code patterns** with real examples from this monorepo (not generic React/TS)
 - **Checklists** for multi-step workflows
 - **Tables** for quick reference (conventions, types, destinations)
-- **Rules + constraints** agent can't derive from code alone
-- **Common mistakes** specific to area
+- **Rules and constraints** that the agent can't derive from code alone
+- **Common mistakes** specific to the area
 
 ### What NOT to Include
 
-- Generic TypeScript/React advice — agent knows it
-- Rules already in `CLAUDE.md` or enforced by `@lukasbriza/eslint-config` — cross-reference instead
+- Generic TypeScript/React advice, because the agent knows it
+- Rules already in `CLAUDE.md` or enforced by `@lukasbriza/eslint-config`; cross-reference them instead
 - Long narrative — prefer tables, code blocks, bullets
-- Outdated patterns — verify against current code first
-- Info agent can discover by reading file
-- Paths into specific scaffolded project or other repo
-  (`<repo>/apps/<app>/...`) — template skills ship to every project, those files don't exist there. Inline content in skill or its `references/` instead
+- Outdated patterns; verify against the current code first
+- Information the agent can discover by reading a file
+- Paths into a specific scaffolded project or another repo
+  (`<repo>/apps/<app>/...`). Template skills ship to every project, and those files don't exist there. Inline the content in the skill or its `references/` instead
 
 ---
 
@@ -165,13 +165,13 @@ Rules:
 
 ## Token Efficiency
 
-`SKILL.md` loads whenever skill fires. Every word competes with actual task.
+`SKILL.md` loads whenever the skill fires. Every word competes with the actual task.
 
-- Target **under 200 words** for frequently-loaded skills
+- Keep in `SKILL.md` only what every run of the skill needs; move the rest to `references/` or `rules/`
 - Max **400 lines** per `SKILL.md` — push detail into `references/` or `rules/`
 - Tables over prose for reference data
 - Cross-reference other skills (`see skill: coding-conventions`) instead of repeating
-- Compress code examples to minimum showing pattern
+- Compress code examples to the minimum that shows the pattern
 
 ---
 
@@ -191,25 +191,25 @@ Rules:
 
 Subagents: `reviewer` (read-only diff review), `test-writer` (vitest specs),
 `design-build` (design phases 0–3).
-Commands: `/scaffold`, `/review`, `/design`.
+Commands: `/scaffold`, `/review`, `/design`, `/design-brief`.
 
-Before new skill, check if topic fits existing one. Extending beats overlap.
+Before you write a new skill, check whether the topic fits an existing one. Extending a skill beats adding an overlapping one.
 
 ---
 
 ## Quality Checklist
 
-Before deploy, verify:
+Before you deploy, verify:
 
-- [ ] **RED tested:** Baseline failure documented without skill
-- [ ] **GREEN tested:** Skill fixes failure
-- [ ] **REFACTOR tested:** Loopholes closed under pressure
-- [ ] `name` matches folder name
-- [ ] `description` starts "Use when..." + lists concrete triggers
+- [ ] **RED tested:** the baseline failure is documented without the skill
+- [ ] **GREEN tested:** the skill fixes the failure
+- [ ] **REFACTOR tested:** loopholes are closed under pressure
+- [ ] `name` matches the folder name
+- [ ] `description` starts with "Use when..." and lists concrete triggers
 - [ ] No duplication with `CLAUDE.md` or `@lukasbriza/eslint-config`
-- [ ] No overlap with other skill (cross-reference instead)
-- [ ] Paths = globs holding in any scaffolded project, not one repo's layout
-- [ ] Code examples match current monorepo patterns
+- [ ] No overlap with another skill (cross-reference instead)
+- [ ] Paths are globs that hold in any scaffolded project, not one repo's layout
+- [ ] Code examples match the current monorepo patterns
 - [ ] Concise — tables + code blocks over prose
-- [ ] `SKILL.md` under 400 lines
-- [ ] Added to inventory table above + `CLAUDE.md`'s AI workflow section
+- [ ] `SKILL.md` is under 400 lines
+- [ ] The skill is in the inventory table above and in the AI workflow section of `CLAUDE.md`

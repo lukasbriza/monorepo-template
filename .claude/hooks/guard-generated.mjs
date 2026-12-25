@@ -2,7 +2,8 @@
 // PreToolUse guard: block Write/Edit into generated or build output.
 // Conventions live in `templates/` + source; generated artifacts are never hand-edited.
 // Exit 2 blocks the tool call and shows stderr to Claude; exit 0 allows.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import path from 'node:path'
 
 const read = (fd) => {
   try {
@@ -39,7 +40,13 @@ const blocked = [
   { re: /\.generated\./, why: 'generated file' },
 ]
 
-const hit = blocked.find(({ re }) => re.test(p))
+// The api package may have any name, so recognise its generated types by the OpenAPI source next to them.
+// A hand-written `src/schema.ts` (e.g. zod) has no `schema.json` beside it and stays editable.
+const isGeneratedSchema = /\/src\/schema\.ts$/.test(p) && existsSync(path.join(path.dirname(filePath), 'schema.json'))
+
+const hit = isGeneratedSchema
+  ? { why: 'generated API types (edit `src/schema.json`, run `pnpm api-schema:generate`)' }
+  : blocked.find(({ re }) => re.test(p))
 if (hit) {
   console.error(
     `Blocked edit to ${filePath}\nReason: ${hit.why}.\n` +

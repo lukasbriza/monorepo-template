@@ -1,31 +1,31 @@
 ---
 name: commit-and-pr
-description: Use when committing changes or opening pull request in this monorepo — writing commit message, staging and committing, or creating PR. Ensures messages pass Conventional Commits commit-msg hook (@commitlint/config-conventional) and PRs follow consistent shape. Trigger on "commit this", "commit and push", "open a PR", "create a pull request".
+description: Use when committing changes or opening a pull request in this monorepo — writing a commit message, staging and committing, or creating a PR. Ensures messages pass the Conventional Commits commit-msg hook (@commitlint/config-conventional) and PRs follow a consistent shape. Trigger on "commit this", "commit and push", "open a PR", "create a pull request".
 ---
 
 ## Overview
 
-Husky `commit-msg` hook validates commits via `@commitlint/config-conventional`. `pre-commit` runs `lint-staged`. Write message right first time so hook pass. No fighting hooks, no bypass with `--no-verify`.
+The husky `commit-msg` hook validates commits via `@commitlint/config-conventional`, and `pre-commit` runs `lint-staged`. Write the message right the first time so that the hook passes. Never bypass the hooks with `--no-verify`.
 
 ## When to Use
 
-- Finished work → one or more commits
-- Commit message must pass commitlint
-- Opening PR for branch
+- Finished work is ready for one or more commits
+- A commit message must pass commitlint
+- Opening a PR for a branch
 
 ## Commit procedure
 
-1. `git status` + `git diff` — know exactly what changed. No blind staging.
-2. Group into **logical commits** (one concern each). Split unrelated changes.
-3. Stage (`git add <paths>`), then commit. `pre-commit` (lint-staged) auto-fixes staged files. If it modifies files → re-stage, commit again.
-4. Never `git add .` sweeping unrelated changes. Never commit `.env*` or secrets.
-5. **No** `--no-verify` to skip hooks. Hook fails → fix cause.
+1. Run `git status` and `git diff` so that you know exactly what changed. Don't stage blindly.
+2. Group the changes into **logical commits** (one concern each). Split unrelated changes.
+3. Stage (`git add <paths>`), then commit. `pre-commit` (lint-staged) auto-fixes staged files. If it modifies files, stage them again and commit again.
+4. Never sweep in unrelated changes with `git add .`. Never commit `.env*` or secrets.
+5. **Never** skip hooks with `--no-verify`. When a hook fails, fix the cause.
 
-> **No AI attribution.** Commit as user: never add `Co-Authored-By: Claude`, "Generated with Claude Code" footer, or any AI mention in message. (`.claude/settings.json` sets `includeCoAuthoredBy: false`, but hold rule regardless of client.)
+> **No AI attribution.** Commit as the user: never add `Co-Authored-By: Claude`, a "Generated with Claude Code" footer, or any mention of AI to the message. (`.claude/settings.json` sets `includeCoAuthoredBy: false`, but follow this rule in every client.)
 
 ## Message format (Conventional Commits)
 
-`type(scope)?: subject` — scope optional. Optional body/footer after blank line.
+`type(scope)?: subject`, where the scope is optional. An optional body or footer follows after a blank line.
 
 | Rule (enforced) | Requirement |
 |---|---|
@@ -49,7 +49,7 @@ Husky `commit-msg` hook validates commits via `@commitlint/config-conventional`.
 | `style` | formatting only (no logic) |
 | `revert` | revert prior commit |
 
-Scope = workspace or area: `feat(app-nest): …`, `chore(templates): …`, `fix(eslint-config): …`. Short, lower-case.
+The scope is a workspace or an area: `feat(app-nest): …`, `chore(templates): …`, `fix(eslint-config): …`. Keep it short and lower-case.
 
 ```
 feat(app-next): add locale switcher to header
@@ -60,10 +60,10 @@ route under each configured locale.
 
 ## Pull request procedure
 
-1. Push branch (`git push -u origin <branch>`).
-2. Open PR with `gh` **if available** (`gh pr create`). Else print title + body for user to paste. Check `gh --version` first — no assuming installed.
-3. **Title**: Conventional-Commits style, same rules as commit header (becomes squash subject).
-4. **Body** — keep tight:
+1. Push the branch (`git push -u origin <branch>`).
+2. Open the PR with `gh` **if it is available** (`gh pr create`). Check `gh --version` first; don't assume it is installed. Without it, print the title and body for the user to paste.
+3. **Title**: Conventional Commits style, same rules as the commit header (it becomes the squash subject).
+4. **Body**: keep it short:
 
 ```
 ## What
@@ -76,8 +76,8 @@ route under each configured locale.
 <risks, follow-ups, breaking changes — omit if none>
 ```
 
-5. PR title and body authored **as user** — no Claude/AI attribution in title, body, or trailers.
-6. Suggest `reviewer` subagent (`/review`) before opening PR.
+5. Write the PR title and body **as the user**, with no Claude or AI attribution in the title, body or trailers.
+6. Suggest the `reviewer` subagent (`/review`) before opening the PR.
 
 ## Common Mistakes
 

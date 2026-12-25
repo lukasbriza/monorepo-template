@@ -5,36 +5,36 @@ description: Use when designing or redesigning a frontend — producing screen d
 
 ## Overview
 
-Produces screen designs that read deliberate, not generated. Repo's API contract supplies content, dealt direction supplies form, deterministic gate blocks slop before handoff.
+This skill produces screen designs that look deliberate, not generated. The repo's API contract supplies the content, a dealt direction supplies the form, and a deterministic gate blocks slop before the hand-off.
 
-**`design/` in git = source of truth. Figma = one-way render of it.**
+**`design/` in git is the source of truth. Figma is a one-way render of it.**
 
-Everything **per repo**. Template ships examples, not design system: token set, direction, component vocabulary are project's own, derived from project's screens. Only universal rule: screen contains no value that is not token.
+Everything is **per repo**. The template ships examples, not a design system: the token set, the direction and the component vocabulary are the project's own, derived from the project's screens. The only universal rule is that a screen contains no value that is not a token.
 
-Figma MCP deliberately not wired: on Figma Starter plan read and write tools share 6-call monthly limit. Phase 4 = two manual plugin steps instead, no cost.
+Figma MCP is deliberately not wired: on the Figma Starter plan, the read and write tools share a monthly limit of 6 calls. Phase 4 is two manual plugin steps instead, at no cost.
 
 ## When to Use
 
-- Designing new screen, flow, or landing page
-- Choosing or recording visual direction or design tokens
-- Revising existing screen, tokens, or direction
-- Exporting approved design into Figma
-- Reviewing existing UI for generic patterns
+- Designing a new screen, flow or landing page
+- Choosing or recording a visual direction or design tokens
+- Revising an existing screen, tokens or direction
+- Exporting an approved design into Figma
+- Reviewing an existing UI for generic patterns
 
 ## Two workspaces
 
-Design and facts rarely live in same workspace. Frontend in `apps/<fe>` designed against contract owned by `apps/<be>`, published by `packages/<name>-api`.
+The design and the facts rarely live in the same workspace. A frontend in `apps/<fe>` is designed against a contract that `apps/<be>` owns and `packages/<name>-api` publishes.
 
 | | Meaning |
 |---|---|
-| `<ui>` | where design output **written** — app being designed, or repo root when shared |
-| `<api>` | where facts **read** — workspace(s) with `prisma/schema.prisma` and `docs/decisions/` |
+| `<ui>` | where the design output is **written**: the app being designed, or the repo root when shared |
+| `<api>` | where the facts are **read**: the workspace(s) with `prisma/schema.prisma` and `docs/decisions/` |
 
-`<api>` may be several workspaces. Take all, track which field came from which.
+`<api>` may be several workspaces. Take all of them and track which field came from which.
 
-`/design` detects candidates and **confirms both with requester before any work starts** — subagent doing work runs isolated, cannot ask. Given wrong contract, builds plausible wrong design, no way to notice.
+`/design` detects the candidates and **confirms both with the requester before any work starts**, because the subagent that does the work runs isolated and cannot ask. Given the wrong contract, it builds a plausible wrong design and has no way to notice.
 
-Fresh frontend app has no ADRs, no schema. Looking for domain semantics in `<ui>` finds nothing, invites invention — the failure this skill exists to prevent. If frontend app not exist yet, scaffold shell first or write to repo root — `references/brief-from-contract.md` has resolution procedure and both fallbacks.
+A fresh frontend app has no ADRs and no schema. Looking for domain semantics in `<ui>` finds nothing and invites invention, which is the failure this skill exists to prevent. If the frontend app does not exist yet, scaffold its shell first or write to the repo root; `references/brief-from-contract.md` has the resolution procedure and both fallbacks.
 
 ## Reference map
 
@@ -50,26 +50,26 @@ Fresh frontend app has no ADRs, no schema. Looking for domain semantics in `<ui>
 node .claude/skills/design-to-figma/scripts/preflight.mjs
 ```
 
-Checks runtime, tokens package, project design files; prints exact install command for anything missing. Exits non-zero when required item absent, so `/design` stops and asks requester to install instead of failing three phases in.
+It checks the runtime, the tokens package and the project's design files, and prints the exact install command for anything missing. It exits non-zero when a required item is absent, so `/design` stops and asks the requester to install it instead of failing three phases in.
 
-**App screen needs nothing installed.** No external generator: facts from contract, form dealt here by procedure in `references/directions.md`. Detector and brand check run straight from `pnpm dlx`; screenshots use Chromium already on machine. Only two Figma plugins manual; preflight lists them as reminder.
+**An app screen needs nothing installed.** There is no external generator: the facts come from the contract, and the form is dealt here by the procedure in `references/directions.md`. The detector and the brand check run straight from `pnpm dlx`; screenshots use the Chromium already on the machine. Only the two Figma plugins are manual; preflight lists them as a reminder.
 
-Marketing page = different deliverable, own generator — `references/landing-page.md`.
-Tool inventory and pins: `references/external-skills.md`.
+A marketing page is a different deliverable with its own generator: see `references/landing-page.md`.
+The tool inventory and pins are in `references/external-skills.md`.
 
 ## Pipeline
 
-Run in order. Every gate blocks next phase. Phases 1–3 belong in `design-build` subagent — reading contract and decision records, dealing three directions, building screen costs many tokens; must not land in main thread.
+Run the phases in order. Every gate blocks the next phase. Phases 1–3 belong in the `design-build` subagent: reading the contract and decision records, dealing three directions and building the screen costs many tokens, which must not land in the main thread.
 
 | # | Phase | Output | Gate |
 |---|---|---|---|
 | 0 | Ground | `<ui>/design/brief.md` | brief contains zero style adjectives |
-| 1 | Direction | `design/DESIGN.md`, the tokens package | tokens committed, structure recorded |
+| 1 | Direction | `design/DESIGN.md`, the tokens package | tokens written to the tokens package, structure recorded |
 | 2 | Build | `<ui>/design/screens/<name>.html` | real data, flex-only, every value a token |
 | 3 | Verify | `<ui>/design/reports/<name>.md` | detector findings = 0, or accepted in writing |
 | 4 | Project | Figma file | manual, two plugins, variables first |
 
-Phase procedures: `references/phases.md`. Phase 4 (Figma hand-off) is manual: tokens to variables via Tokens Studio first, then screens via html2figma.
+The phase procedures are in `references/phases.md`. Phase 4 (Figma hand-off) is manual: first tokens to variables via Tokens Studio, then screens via html2figma.
 
 ## Scope boundaries
 
@@ -88,7 +88,7 @@ Phase procedures: `references/phases.md`. Phase 4 (Figma hand-off) is manual: to
 | Asking user for "modern" or "premium" | ask what would make it wrong; record constraint |
 | Passing requester's adjectives through raw | classify them, or drop on record |
 | Dropping stated constraint during revision | constraints outlive direction |
-| Building screen before tokens committed | phase 1 first, always |
+| Building screen before tokens written to the tokens package | phase 1 first, always |
 | Treating template's token set as schema | derive from brief; template = example |
 | Hardcoding value because no token exists | add token, then reference it |
 | Building screen N without reading `components.md` | read first, append after |
@@ -97,7 +97,7 @@ Phase procedures: `references/phases.md`. Phase 4 (Figma hand-off) is manual: to
 | Running gate without serving screens | both checks want URL |
 | Looping on gate until perfect | two rounds, then report what left |
 | Importing into Figma to preview result | gate is phase 3; import is hand-off |
-| Re-dealing direction mid-build | repo-wide revision; stop and ask |
+| Re-dealing direction mid-build | repo-wide revision; stop, report cost, main thread asks requester |
 | Fixing layer tree inside Figma | fix HTML, re-import as `vN` |
 | Running whole pipeline in main thread | dispatch `design-build` |
 | Guessing workspaces inside subagent | `/design` confirms first; subagent stops instead |

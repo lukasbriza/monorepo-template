@@ -59,14 +59,12 @@ Use the shortest common word that is still exact. Replace bureaucratic Czech:
 
 Technical terms, code and quoted text are exempt from the table.
 
-Avoid these tics:
+Write directly:
 
-- Buzzwords and empty metaphors: „load-bearing“, „nosný“, „seam“, „grain“, „gate“. Name the thing directly.
-- The „Není to X, je to Y.“ reversal. Just write Y.
-- Circling the point. The first sentence carries the point.
-- Private invented vocabulary. Explain a new term, or do not use it.
-- Polite openers and closers („Skvělá otázka“, „Doufám, že to pomůže“).
-- The same reply skeleton for every topic. The layout below is only for replies that have something to report.
+- Name things by their literal, established names. Explain a new term where it first appears.
+- State what is true. The first sentence carries the point.
+- Start with the content and stop when it is complete.
+- Use the layout below only for replies that have something to report.
 
 ## Reply layout
 

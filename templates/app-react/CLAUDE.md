@@ -68,4 +68,5 @@ Path alias `@/*` → `app/*` (`tsconfig.json` `paths` + Vite native `resolve.tsc
 
 - Generated: `build/`, `.react-router/`. API schema types live in `@lukasbriza/api`.
 - This file ships from `templates/app-react/CLAUDE.md`; edit conventions there, not in
-  scaffolded copies, so changes propagate via `turbo gen` / `sync-template`.
+  scaffolded copies. `turbo gen` gives them to new apps. `sync-template` updates `templates/`
+  only, so compare an existing app with its template and carry the change over by hand.

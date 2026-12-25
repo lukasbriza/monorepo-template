@@ -174,7 +174,7 @@ Hand off to `design-build`. Do not design inline — a full run costs several hu
 tokens and must not land in the main thread.
 
 Pass, explicitly: `target`, the confirmed `<ui>`, the confirmed `<api>` list, `referenceUrls`,
-the classified `intent` with each item's destination, the plan path if one exists, the
+the classified `intent` with each item's destination, the plan path if one exists,
 and whether the direction is already settled. The subagent treats these as given and will stop rather than re-derive them.
 
 ### 7. Relay

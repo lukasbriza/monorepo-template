@@ -1,36 +1,38 @@
 ---
 name: sync-template
-description: Pull updates from @lukasbriza/monorepo-template into project scaffolded from it — .claude/, shared configs, docker, husky, turbo generators, templates/ — via reviewable 3-way merge that keeps local edits. Use when user says "sync template", "update from template", "pull template changes", "upgrade the template", or "refresh the AI workflow". Never blind overwrite; applies only template delta since last sync recorded in .claude/.template-ref. No touch apps/* or packages/*.
+description: Use when pulling updates from @lukasbriza/monorepo-template into a project scaffolded from it (.claude/, shared configs, docker, husky, turbo generators, templates/), or when the user says "sync template", "update from template", "pull template changes", "upgrade the template", or "refresh the AI workflow". Not for updating existing apps/* or packages/*.
 ---
 
 # Sync from monorepo-template
 
-Updates template-owned files in project created from `@lukasbriza/monorepo-template`. Local changes survive. `apps/*` and `packages/*` never touched.
+Updates the template-owned files in a project created from `@lukasbriza/monorepo-template`. Local changes survive. The sync never touches `apps/*`, `packages/*` or the root `CLAUDE.md`.
 
 ## When to use
 
-- Template gained new/updated skills, agents, hooks, configs, docker, or generators.
-- Upgrade older scaffolded project to current template.
+- The template gained new or updated skills, agents, hooks, configs, docker files or generators.
+- An older scaffolded project needs an upgrade to the current template.
 
 ## How it works
 
-Template = git remote (`template`). Last synced commit stored in `.claude/.template-ref`. Sync computes template diff on *owned paths* since that ref, applies with `git apply --3way`. Local edits survive. Real conflicts show as normal merge conflict markers.
+The template is a git remote (`template`). The last synced commit is stored in `.claude/.template-ref`. The sync computes the template's diff on the *owned paths* since that ref and applies it with `git apply --3way`. Local edits survive, and real conflicts show as normal merge conflict markers.
 
 ## Owned paths (maintained by the template)
 
-`.claude/`, `turbo/generators/`, `templates/` (the sources the generators copy, including `templates/variants/`), `docker/`, `.husky/`, root config files (`turbo.json`, `tsconfig.json`, `prettier.config.js`, `commitlint.config.js`, `lint-staged.config.js`, `.eslintrc.cjs`, `.editorconfig`, `.npmrc`, `.nvmrc`, ignore files). Edit conventions in template, not scaffolded copies, so they propagate.
+`.claude/`, `turbo/generators/`, `templates/` (the sources the generators copy, including `templates/variants/`), `docker/`, `.husky/`, and the root config files (`turbo.json`, `tsconfig.json`, `prettier.config.js`, `commitlint.config.js`, `lint-staged.config.js`, `eslint.config.mjs`, `.editorconfig`, `.npmrc`, `.nvmrc`, ignore files). Edit conventions in the template, not in scaffolded copies, so that they propagate.
+
+The root `CLAUDE.md` is **not** an owned path, because each project keeps its own. When the template's root `CLAUDE.md` changes, compare the two files and carry the relevant parts over by hand.
 
 ## Procedure
 
-1. From project root, run:
+1. From the project root, run:
 
    ```bash
    bash .claude/skills/sync-template/sync.sh
    ```
 
-2. Script creates `chore/template-sync-*` branch, applies delta.
-3. Review diff. Resolve conflict markers (your edit vs. template change).
-4. Commit, open PR:
+2. The script creates a `chore/template-sync-*` branch and applies the delta.
+3. Review the diff. Resolve conflict markers (your edit vs. the template's change).
+4. Commit and open a PR:
 
    ```bash
    git commit -m "chore: sync template $(date +%F)"
@@ -47,7 +49,7 @@ Template = git remote (`template`). Last synced commit stored in `.claude/.templ
 - The first sync offers the whole `templates/` tree, so the first diff is large. A template that the template repo
   deleted is deleted here too. If you edited it, it stays, and the script lists it under "NOT applied": keep it or
   delete it by hand.
-- First run (no `.template-ref`) offers full owned tree from template's first commit — review carefully before commit.
-- Override source with `TEMPLATE_REMOTE` / `TEMPLATE_URL` / `TEMPLATE_BRANCH` env vars.
-- Refuses dirty working tree — commit or stash first.
-- Never edits `apps/*` or `packages/*`.
+- The first run (no `.template-ref`) offers the full owned tree from the template's first commit. Review it carefully before you commit.
+- Override the source with the `TEMPLATE_REMOTE` / `TEMPLATE_URL` / `TEMPLATE_BRANCH` env vars.
+- The script refuses a dirty working tree. Commit or stash first.
+- The script never edits `apps/*` or `packages/*`.

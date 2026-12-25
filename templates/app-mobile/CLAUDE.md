@@ -60,7 +60,7 @@ Path alias `@/*` → repo-relative `./*` (`tsconfig.json` `paths`). Native confi
   (`lib/query/query-client.ts`); no per-request split.
 - **Zustand**: factory + provider + selector hook (`stores`) — same pattern as the web
   templates. Decision tree for state lives in the `coding-conventions` skill.
-- No React Query devtools (web-only); use Flipper / RN devtools plugin on device.
+- No React Query devtools (web-only); debug on device with React Native DevTools.
 
 ## Setup, types & commands
 
@@ -81,9 +81,9 @@ Path alias `@/*` → repo-relative `./*` (`tsconfig.json` `paths`). Native confi
 
 ## Monorepo / Metro notes
 
-- The root `.npmrc` hoists **only** expo/react-native/metro to the workspace root
-  (`public-hoist-pattern`) so Metro + native autolinking resolve them; the rest of the
-  workspace keeps pnpm's strict isolation.
+- The root `.npmrc` hoists expo/react-native/metro and react/react-dom/scheduler to the workspace
+  root (`public-hoist-pattern`) so Metro + native autolinking resolve them. It also re-declares
+  pnpm's default eslint/prettier hoists; the rest of the workspace keeps pnpm's strict isolation.
 - `metro.config.js` is monorepo-aware (`watchFolders` = repo root, `nodeModulesPaths` =
   app + root). Edit it if you add shared packages Metro must follow.
 
@@ -110,4 +110,5 @@ present) or an account/asset, so they're documented rather than pre-wired.
 
 - Generated: `.expo/`, `dist/`, `ios/`, `android/`. API schema types live in `@lukasbriza/api`.
 - This file ships from `templates/app-mobile/CLAUDE.md`; edit conventions there, not in
-  scaffolded copies, so changes propagate via `turbo gen` / `sync-template`.
+  scaffolded copies. `turbo gen` gives them to new apps. `sync-template` updates `templates/`
+  only, so compare an existing app with its template and carry the change over by hand.

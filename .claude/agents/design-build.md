@@ -88,7 +88,8 @@ file as a drawing surface. Do not stop after phase 1, and do not author it at 14
 
 ## 3. Phase order
 
-Never skip ahead, and never start markup before tokens are committed.
+Never skip ahead, and never start markup before the tokens are written to the
+tokens package. Written is enough; a git commit is not required.
 
 1. **Ground** → `<ui>/design/brief.md`. Extraction only: the contract, then `<api>`'s schema
    and decision records, then the plan. See `references/brief-from-contract.md`.
@@ -135,8 +136,9 @@ Never skip ahead, and never start markup before tokens are committed.
   A component on two screens of one platform has identical markup and tokens. Across platforms it
   shares the role, the states and the colour tokens, and nothing else. A variant is a state on
   the existing entry, not a new component.
-- **Never re-deal the direction mid-build.** Changing `DESIGN.md` is a repo-wide revision: stop,
-  state what it will cost, and ask. Three finished screens stop matching otherwise.
+- **Never re-deal the direction mid-build.** Changing `DESIGN.md` is a repo-wide revision: stop
+  and report what it will cost. The main thread asks the requester and dispatches you again.
+  Three finished screens stop matching otherwise.
 - **Never touch Figma.** Phase 4 is manual and belongs to the user.
 - **Never implement React.** That is `coding-conventions` plus the motion skills, later.
 - Respect the repo guardrails: never edit generated output, never hand-patch a scaffolded
@@ -149,14 +151,16 @@ screens first — running them against a bare file path is the most common way t
 reports nothing.
 
 ```bash
-python3 -m http.server 4321 -d <ui>/design/screens >/dev/null 2>&1 &
+<python> -m http.server 4321 -d <ui>/design/screens >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null' EXIT
 
 pnpm dlx designlang verify-ui localhost:4321/<name>.html --brand design/DESIGN.md
 ```
 
-Use `python3 -m http.server`, not `pnpm dlx serve`. Two tested reasons: `serve` answers `301` on
+Replace `<python>` with the command preflight printed on its Python line (`python3`, `python` or `py`).
+
+Use Python's `http.server`, not `pnpm dlx serve`. Two tested reasons: `serve` answers `301` on
 `/<name>.html` and redirects to the extensionless path, and `kill $SERVER` kills only the `pnpm dlx`
 wrapper, so the real server keeps the port and the next run reads a stale page. If you must use
 `serve`, start it with `setsid`, tear it down with `kill -- -$SERVER`, and drop the `.html` from

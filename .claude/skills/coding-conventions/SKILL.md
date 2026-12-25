@@ -5,7 +5,7 @@ description: Use when writing, editing, or reviewing any code in this monorepo �
 
 ## Overview
 
-Cross-cutting conventions, whole monorepo. Mechanical rules (formatting, import order, `import type`, unused vars, quotes, `type` over `interface`) **enforced by `@lukasbriza/eslint-config` + `prettier-config`**. Don't restate. Skill covers what tooling can't. Framework specifics → read matching reference:
+Cross-cutting conventions for the whole monorepo. `@lukasbriza/eslint-config` and `prettier-config` **already enforce** the mechanical rules (formatting, import order, `import type`, unused vars, quotes, `type` over `interface`), so don't restate them. This skill covers what the tooling can't. For framework specifics, read the matching reference:
 
 | Working on… | Read |
 |---|---|
@@ -14,13 +14,13 @@ Cross-cutting conventions, whole monorepo. Mechanical rules (formatting, import 
 | Next.js App Router, RSC, i18n | `references/nextjs.md` |
 | NestJS modules, DTOs, Prisma | `references/nestjs.md` |
 
-Performance separate axis → see `web-performance` (web/Next) and `native-performance` (Expo/RN) skills.
+Performance is a separate axis: see the `web-performance` (web/Next) and `native-performance` (Expo/RN) skills.
 
 ## When to Use
 
-- Write or edit any `.ts` / `.tsx` file
-- Review diff for convention adherence
-- Name, structure, or type something
+- Writing or editing any `.ts` / `.tsx` file
+- Reviewing a diff for convention adherence
+- Naming, structuring or typing something
 
 ## Naming
 
@@ -30,9 +30,9 @@ Performance separate axis → see `web-performance` (web/Next) and `native-perfo
 | Component / type / enum | `PascalCase` | `WebTheme`, `AsyncWebLayout` |
 | Hook / function / variable | `camelCase` | `useTheme`, `getScopedI18n` |
 | Constant / enum value | `SCREAMING_SNAKE_CASE` | `DEFAULT_LOCALE` |
-| CSS class / variable | `kebab-case` / `--prefix-name` | `.badge`, `--ion-color-primary` |
+| CSS class / variable | `kebab-case` / `--prefix-name` | `.badge`, `--color-primary` |
 
-Boolean variables — prefix required:
+Boolean variables require a prefix:
 
 | Prefix | Meaning | Example |
 |---|---|---|
@@ -51,32 +51,32 @@ Handler naming:
 
 ## Functions & types
 
-- **Arrow-function consts**, not `function` declarations. Exceptions: generator functions, Next route handlers (`export const GET = async …` preferred, `function` allowed). `class` only for Nest providers/decorated classes + custom `Error` subclasses.
-- **Named exports.** Default export only where framework requires (Next `page`/`layout` re-exports, Nest `bootstrap`, config files).
-- `type` over `interface` (enforced). `interface` only for MUI module augmentation or a global augmentation (`declare global`).
-- Compose types with `Pick` / `Omit` / `&`, no re-declared shapes.
-- `ReactNode` for children — never `JSX.Element`. Import React types direct (`import type { ChangeEvent } from 'react'`), never `React.ChangeEvent`.
+- **Arrow-function consts**, not `function` declarations. Exceptions: generator functions, and Next route handlers (`export const GET = async …` is preferred, `function` is allowed). Use `class` only for Nest providers and decorated classes, and for custom `Error` subclasses.
+- **Named exports.** Use a default export only where the framework requires it (Next `page`/`layout` re-exports, Nest `bootstrap`, config files).
+- `type` over `interface` (enforced). Use `interface` only for MUI module augmentation or a global augmentation (`declare global`).
+- Compose types with `Pick` / `Omit` / `&` instead of re-declaring shapes.
+- Type children as `ReactNode`, never `JSX.Element`. Import React types directly (`import type { ChangeEvent } from 'react'`), never `React.ChangeEvent`.
 
 ## Control flow
 
-- **Early return** over `if/else` nesting. Happy path flat.
-- **No nested ternaries** (enforced) → `if / else if` or early return. Single short ternary in JSX or `const` OK.
-- Prefer `.map/.filter/.reduce/.forEach`. `for…of` only for `break`/`continue` or sequential `await`.
-- **No `await` inside argument** (`toView(await findOwned(id))`, `fn(a, await b())`): await into named `const` first, then pass. One thing per line. Tests: assert promise with `await expect(promise).resolves.toEqual(…)`, not `expect(await promise)`.
-- `?.` + `??` for null/undefined. Explicit (`=== null`) only when distinction matters.
+- Prefer an **early return** over nested `if/else`. Keep the happy path flat.
+- **No nested ternaries** (enforced): use `if / else if` or an early return. A single short ternary in JSX or a `const` is fine.
+- Prefer `.map/.filter/.reduce/.forEach`. Use `for…of` only for `break`/`continue` or sequential `await`.
+- **No `await` inside an argument** (`toView(await findOwned(id))`, `fn(a, await b())`): await into a named `const` first, then pass it. Do one thing per line. In tests, assert a promise with `await expect(promise).resolves.toEqual(…)`, not `expect(await promise)`.
+- Use `?.` and `??` for null/undefined. Compare explicitly (`=== null`) only when the distinction matters.
 
 ## Comments
 
-- One short line, plain English, junior gets it at glance. No multi-line prose, no insider jargon.
-- Comment only non-obvious logic, workarounds, guards. Default: no comment.
-- Never restate well-named code. "Why" not fit one line → rename symbol.
+- Write one short line in plain English that a junior understands at a glance. No multi-line prose, no insider jargon.
+- Comment only non-obvious logic, workarounds and guards. The default is no comment.
+- Never restate well-named code. If the "why" does not fit on one line, rename the symbol.
 
 ## Boundaries
 
-- Package public API = `src/index.ts`. Import from package root (`@lukasbriza/x`), never deep-import internals.
-- Shared config consumed as packages, never copied.
+- A package's public API is its `src/index.ts`. Import from the package root (`@lukasbriza/x`); never deep-import internals.
+- Shared config is consumed as packages, never copied.
 - Never edit generated output: `dist/`, `build/`, `.next/`, `*.generated.*`, prisma `generated/`.
-- Edit conventions in `templates/` + shared packages, not scaffolded copies.
+- Edit conventions in `templates/` and the shared packages, not in scaffolded copies.
 
 ## Common Mistakes
 

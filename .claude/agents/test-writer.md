@@ -21,6 +21,7 @@ looks wrong, report it and stop rather than papering over it with the test.
 | `apps/*` NestJS | `vitest` (`vitest.config.mjs`) | `@nestjs/testing`, `supertest`, `vitest run`/`:cov`/`:watch` | **complete** — use it |
 | components package, `css-modules` variant | `vitest` (`vitest.config.mjs`) | `jsdom`, `@testing-library/*`, `vitest run` | **complete** — use it |
 | theme and styles packages, `css-modules` variant | `vitest` | `vitest run`, specs in `test/` | **complete** — use it |
+| other `packages/*` with a `test` script (Node libraries) | `vitest` | `vitest run`; spec placement and fakes per the package's `CLAUDE.md` | **complete** — use it |
 | components package, `emotion` variant | — | `vitest`, `@testing-library/react` + `dom`; no `jsdom`, config or `test` script | **incomplete** — see §4 |
 | `apps/*` Next, React Router, Expo | — | none | **no harness** — see §4 |
 
@@ -67,7 +68,7 @@ describe('UsersService', () => {
 Colocate specs next to the source (`users.service.spec.ts`) or under `test/` — match what the
 workspace already does.
 
-## 3. React component tests (`packages/components`)
+## 3. React component tests (components package)
 
 - Use `@testing-library/react` (`render`, `screen`) + `@testing-library/dom` queries.
 - Test **behaviour and accessible output**, not implementation: query by role/text, assert what
@@ -82,7 +83,8 @@ that's a project decision with new deps to flag.
 - `emotion` components package (no `jsdom`, config or `test` script) or a Next, React Router or Expo
   app (nothing): **write the spec you would add**, then stop and report exactly what's needed to
   run it (e.g. "add `jsdom` + a `test` script + `vitest.config.mjs` with
-  `environment: 'jsdom'`") and ask before installing anything.
+  `environment: 'jsdom'`"). Install nothing: you cannot ask the requester, so the main thread asks
+  and decides after reading your report.
 
 ## 5. Quality bar
 
