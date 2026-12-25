@@ -18,7 +18,7 @@ The template is a git remote (`template`). The last synced commit is stored in `
 
 ## Owned paths (maintained by the template)
 
-`.claude/`, `turbo/generators/`, `templates/` (the sources the generators copy, including `templates/variants/`), `docker/`, `.husky/`, and the root config files (`turbo.json`, `tsconfig.json`, `prettier.config.js`, `commitlint.config.js`, `lint-staged.config.js`, `eslint.config.mjs`, `.editorconfig`, `.npmrc`, `.nvmrc`, ignore files). Edit conventions in the template, not in scaffolded copies, so that they propagate.
+`.claude/`, `turbo/generators/`, `templates/` (the sources the generators copy, including `templates/variants/`), `docker/`, `.husky/`, and the root config files (`turbo.json`, `tsconfig.json`, `prettier.config.js`, `commitlint.config.js`, `lint-staged.config.js`, `eslint.config.mjs`, `.editorconfig`, `.gitattributes`, `.npmrc`, `.nvmrc`, ignore files). Edit conventions in the template, not in scaffolded copies, so that they propagate.
 
 The root `CLAUDE.md` is **not** an owned path, because each project keeps its own. When the template's root `CLAUDE.md` changes, compare the two files and carry the relevant parts over by hand.
 

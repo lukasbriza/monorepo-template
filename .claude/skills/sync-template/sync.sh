@@ -16,6 +16,7 @@ OWNED=(
   "docker"
   ".husky"
   ".editorconfig"
+  ".gitattributes"
   ".npmrc"
   ".nvmrc"
   "eslint.config.mjs"
@@ -68,11 +69,13 @@ APPLY_OUTPUT="$(echo "$PATCH" | git apply --3way --whitespace=nowarn 2>&1)"
 STATUS=$?
 echo "$APPLY_OUTPUT"
 
-# `git apply` is all-or-nothing for a file it cannot merge, e.g. a template the template repo deleted but you edited.
+# `git apply` is all-or-nothing for a file it cannot merge, e.g. a template the template repo deleted but you edited,
+# or a file the template adds that already exists here.
 # Then nothing is applied at all, so apply the rest without those files and list them for a manual decision.
 SKIPPED=()
 if [[ $STATUS -ne 0 ]] && git diff --quiet && git diff --cached --quiet; then
-  mapfile -t SKIPPED < <(echo "$APPLY_OUTPUT" | sed -n 's/^error: \(.*\): patch does not apply$/\1/p')
+  mapfile -t SKIPPED < <(echo "$APPLY_OUTPUT" | sed -n -e 's/^error: \(.*\): patch does not apply$/\1/p' \
+    -e 's/^error: \(.*\): already exists in working directory$/\1/p')
   if [[ ${#SKIPPED[@]} -gt 0 ]]; then
     EXCLUDES=()
     for skipped in "${SKIPPED[@]}"; do EXCLUDES+=("--exclude=$skipped"); done
